@@ -1,0 +1,42 @@
+# Core Deep Learning
+torch>=2.0.0
+torchaudio>=2.0.0
+torchvision>=0.15.0
+
+# Audio Processing
+librosa>=0.10.0
+soundfile>=0.12.0
+scipy>=1.10.0
+resampy>=0.4.2
+
+# Voice Embedding
+Resemblyzer>=0.1.1.dev0  # For speaker embedding
+
+# Vocoder (for mel-spectrogram to audio)
+# Option 1: Use pretrained HiFi-GAN
+# git clone https://github.com/jik876/hifi-gan
+# Or use available vocoder libraries
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+tensorboard>=2.12.0
+
+# Data Handling
+numpy>=1.24.0
+pandas>=2.0.0
+tqdm>=4.65.0
+
+# Demo Interface
+streamlit>=1.28.0
+gradio>=3.50.0  # Alternative to Streamlit
+
+# Utilities
+pyyaml>=6.0
+wandb>=0.15.0  # For experiment tracking (optional)
+
+# Audio I/O
+pydub>=0.25.1
+
+# For downloading datasets
+datasets>=2.14.0  # Hugging Face datasets

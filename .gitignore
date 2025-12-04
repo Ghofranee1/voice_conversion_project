@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Data
+data/raw/
+data/processed/
+*.wav
+*.mp3
+*.flac
+
+# Models
+checkpoints/*.pt
+checkpoints/*.pth
+*.ckpt
+
+# Logs
+logs/
+*.log
+events.out.tfevents.*
+
+# Results
+results/
+samples/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment
+.env

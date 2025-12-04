@@ -1,0 +1,67 @@
+# config.yaml - Voice Conversion Training Configuration
+
+# Data configuration
+data:
+  processed_dir: 'data/processed'
+  speaker_files_path: 'data/speaker_files.json'
+  speaker_embeddings_path: 'data/speaker_embeddings/speaker_embeddings.npz'
+  sample_rate: 22050
+  n_fft: 1024
+  hop_length: 256
+  win_length: 1024
+  n_mels: 80
+  fmin: 0
+  fmax: 8000
+
+# Model architecture
+model:
+  n_mels: 80
+  content_dim: 256
+  style_dim: 256
+  hidden_dim: 512
+  num_conv_layers: 3
+  num_transformer_layers: 4
+  num_generator_layers: 6
+  num_discriminator_scales: 3
+  style_hidden_dims: [128, 256, 512]
+
+# Training configuration
+training:
+  num_epochs: 100
+  batch_size: 16
+  num_workers: 4
+  
+  # Optimizer settings
+  lr_G: 0.0001           # Generator learning rate
+  lr_D: 0.0004           # Discriminator learning rate
+  beta1: 0.5
+  beta2: 0.999
+  
+  # Learning rate decay
+  lr_decay_step: 50      # Decay every N epochs
+  lr_decay_gamma: 0.5    # Multiply LR by this factor
+  
+  # Gradient clipping
+  grad_clip: 1.0
+
+# Loss weights
+loss:
+  lambda_recon: 10.0     # Reconstruction loss weight
+  lambda_adv: 1.0        # Adversarial loss weight
+  lambda_fm: 10.0        # Feature matching loss weight
+  lambda_identity: 5.0   # Identity loss weight
+  lambda_content: 1.0    # Content loss weight
+
+# Logging and checkpointing
+logging:
+  log_dir: 'logs'
+  checkpoint_dir: 'checkpoints'
+  sample_dir: 'samples'
+  log_interval: 100      # Log every N steps
+  save_interval: 5       # Save checkpoint every N epochs
+  sample_interval: 10    # Generate samples every N epochs
+
+# Inference
+inference:
+  checkpoint_path: 'checkpoints/checkpoint_final.pt'
+  output_dir: 'results'
